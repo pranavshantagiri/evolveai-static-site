@@ -8,9 +8,14 @@ Department of Artificial Intelligence & Machine Learning, Bengaluru.
 ## What this repository is
 
 The **built output only**: one self-contained HTML file per page, with CSS and JavaScript
-inlined. No build step. It is deployed as-is to Cloudflare Pages from the private GitHub
-repository `evolve.ai-club-wordpress`. The source tree it is built from lives in a separate
-private repository.
+inlined. No build step. It is deployed as-is to GitHub Pages from
+`pranavshantagiri/evolveai-static-site` (see Deployment below).
+
+| Repository | What it is |
+|---|---|
+| `evolveai-static-site` (public) | **This site, live.** GitHub Pages serves `main`. |
+| `evolveai-static-backup-2026-11-22` (private) | Backup of the site as it was on 22 Nov 2026. Not live, not edited. |
+| `../wordpress-theme` (local folder, not in Git) | The WordPress / CMS version, built from these files by `build.py`. |
 
 Assets live in `assets/` (logo, 29 event photographs, 11 member portraits, 31 period icons).
 `EVO.asset(path)` uses the small inlined data-URI map on `index.html` — the frozen Evolution
@@ -141,8 +146,8 @@ them the pages still render but motion and the head scan degrade.
 
 ## Deployment — GitHub Pages (public repo)
 
-Live at <https://pranavshantagiri.github.io/evolveai-site/> from the public repository
-`pranavshantagiri/evolveai-site`: GitHub Pages publishes `main` at the repository root, and
+Live at <https://pranavshantagiri.github.io/evolveai-static-site/> from the public repository
+`pranavshantagiri/evolveai-static-site`: GitHub Pages publishes `main` at the repository root, and
 every push to `main` redeploys within a minute or two. `.nojekyll` makes Pages serve the
 files exactly as they are. GitHub Pages ignores `_headers` (that file is for Cloudflare).
 
@@ -156,7 +161,7 @@ connects directly to a private repo and publishes the site publicly, and it appl
 `_headers`.
 
 1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Authorise Cloudflare for `evolve.ai-club-wordpress` (the app can be limited to this repo).
+2. Authorise Cloudflare for `evolveai-static-site` (the app can be limited to this repo).
 3. Build settings: **no build command**, output directory **`/`**, production branch **`main`**.
    These files are already the built output; do not point Pages at a subdirectory.
 4. Deploy. Every subsequent push to `main` redeploys automatically.
