@@ -2545,7 +2545,7 @@ html.evo-reduced .ab-cta { position: relative; opacity: 1; pointer-events: auto;
 .ft-sig b { font-weight: 600; color: var(--red-soft); opacity: .8; }
 .evo-sig { font: 500 8px var(--f-mono); letter-spacing: .14em; text-transform: lowercase; color: var(--faint); opacity: .45; }
 
-/* easter egg: the profile tab. Hover whispers the handle; four quick taps open it. */
+/* easter egg: the profile tab. Hover whispers the handle; seventeen quick taps open it. */
 .evo-era[data-era="feed"] .fd-me[data-egg] { position: relative; overflow: visible; cursor: pointer; pointer-events: auto; }
 .evo-era[data-era="feed"] .fd-me[data-egg] img { border-radius: 50%; }
 .evo-era[data-era="feed"] .fd-egg-tip { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translate(-50%, 3px); padding: 1px 4px; border-radius: 3px;
@@ -11687,14 +11687,14 @@ window.LOGO_GRAPH = {"width":1024,"height":1024,"viewBox":[146.0,104.0,877.0,766
 </script>
 <script>try { console.log("%cEvolve.AI \u00b7 design & code \u2014 pranav shantagiri", "font: 10px monospace; color: #fc0040"); } catch (e) {}</script>
 <script>
-/* easter egg (-pranav shantagiri): four quick taps on the feed's profile tab */
+/* easter egg (-pranav shantagiri): seventeen quick taps on the feed's profile tab */
 (function () {
   var n = 0, t = 0;
   document.addEventListener("click", function (e) {
     var m = e.target.closest && e.target.closest(".fd-me[data-egg]"); if (!m) return;
     var now = Date.now(); n = now - t < 1200 ? n + 1 : 1; t = now;
     m.classList.remove("is-tap"); void m.offsetWidth; m.classList.add("is-tap");
-    if (n >= 4) { n = 0; window.open("https://www.instagram.com/sumbass_/", "_blank", "noopener"); }
+    if (n >= 17) { n = 0; window.open("https://www.instagram.com/sumbass_/", "_blank", "noopener"); }
   });
 })();
 </script>
