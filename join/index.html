@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>JOIN — EVOLVE.AI</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2660,7 +2661,8 @@ if (host && S && SPEC && webglOk()) {
       g.add(new THREE.Points(pg, nodeMats[col]));
     });
     g.position.fromArray(sh.pivot); head.add(g);
-    if (sh.fade) g.traverse((o) => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.userData.op = o.material.opacity; } });
+    // every piece can fade: opening the specimen clears the whole blue head and leaves the brain (as the 2D view does)
+    g.traverse((o) => { if (o.material) { o.material = o.material.clone(); o.material.transparent = true; o.userData.op = o.material.opacity; } });
     pieces.push({ g, sh, axis: new THREE.Vector3().fromArray(sh.axis) });
   });
 
@@ -2807,7 +2809,10 @@ if (host && S && SPEC && webglOk()) {
       const tw = SPEC.twist(sh, e);
       g.position.set(sh.pivot[0] + sh.dir[0] * sh.dist * e, sh.pivot[1] + sh.dir[1] * sh.dist * e, sh.pivot[2] + sh.dir[2] * sh.dist * e).applyAxisAngle(Y_AXIS, tw);
       g.quaternion.setFromAxisAngle(Y_AXIS, tw).multiply(q.setFromAxisAngle(axis, sh.spin * e));
-      if (sh.fade) { const a = Math.max(0, 1 - e * 1.5); g.visible = a > 0.01; g.traverse((o) => { if (o.material) o.material.opacity = o.userData.op * a; }); }
+      // the face and jaw still leave first; the cap and the back follow on the same curve as the 2D view
+      const whole = Math.max(0, 1 - SPEC.smooth(p / 0.7));
+      const a = sh.fade ? Math.min(whole, Math.max(0, 1 - e * 1.5)) : whole;
+      g.visible = a > 0.01; g.traverse((o) => { if (o.material) o.material.opacity = o.userData.op * a; });
     });
     linkMat.opacity = 0.5 * Math.max(0, 1 - p * 6);
     const eb = SPEC.brainIn(p), es = SPEC.stemIn(p);

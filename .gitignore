@@ -1,0 +1,11 @@
+# never commit secrets or local tool settings
+.env
+.env.*
+*.pem
+*.key
+.claude/
+
+# local backups and OS clutter
+*.backup.html
+Thumbs.db
+.DS_Store

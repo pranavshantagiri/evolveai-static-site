@@ -139,10 +139,21 @@ files with `file://` is not equivalent.
 An internet connection is needed for fonts and the libraries used by `index.html`; without
 them the pages still render but motion and the head scan degrade.
 
-## Deployment — private Cloudflare Pages
+## Deployment — GitHub Pages (public repo)
 
-GitHub Pages is not an option: the repository is private on a free plan. Cloudflare Pages
-connects directly to the private repo and publishes the site publicly.
+Live at <https://pranavshantagiri.github.io/evolveai-site/> from the public repository
+`pranavshantagiri/evolveai-site`: GitHub Pages publishes `main` at the repository root, and
+every push to `main` redeploys within a minute or two. `.nojekyll` makes Pages serve the
+files exactly as they are. GitHub Pages ignores `_headers` (that file is for Cloudflare).
+
+The WordPress (CMS) version of the site is built separately from these files: see
+`../wordpress-theme/README.md`.
+
+## Deployment — private Cloudflare Pages (alternative)
+
+GitHub Pages is not an option for a private repository on a free plan. Cloudflare Pages
+connects directly to a private repo and publishes the site publicly, and it applies
+`_headers`.
 
 1. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
 2. Authorise Cloudflare for `evolve.ai-club-wordpress` (the app can be limited to this repo).

@@ -12,7 +12,7 @@
 <meta name="author" content="-pranav shantagiri">
 <title>Evolve.AI — The Network</title>
 <meta name="description" content="File 004 — the Evolve.AI network. The club drawn as a neural network: committee in, then the board, then the core team, and the faculty coordinator as the first node at the top.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1277,6 +1277,28 @@ html[data-era="terminal"] .evo-cursor, html[data-era="desktop"] .evo-cursor { op
 .tm-ph-tag, .tm-ph-yr { position: absolute; z-index: 2; padding: 2px 6px; background: rgba(11, 10, 13, .85); font: 700 9px var(--f-mono); letter-spacing: .12em; color: var(--ink-1); }
 .tm-ph-tag { left: 10px; bottom: 10px; }
 .tm-ph-yr { right: 10px; top: 10px; color: var(--red-soft); }
+/* committee records: a short domain plate in place of the portrait frame */
+.tm-unit { position: relative; overflow: hidden; padding: 42px 14px 14px; border: 1px solid var(--rule-2); border-left: 3px solid var(--red);
+  background: repeating-linear-gradient(-45deg, #15131a 0 10px, #0f0e13 10px 20px); }
+.tm-unit .tm-ph-tag { left: 14px; top: 10px; bottom: auto; }
+.tm-unit small { display: block; font: 400 10px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.tm-unit strong { display: block; margin-top: 4px; font: 900 clamp(30px, 4vw, 44px)/1 var(--f-hx, "Archivo"), sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: var(--ink-1); }
+.tm-unit-seats { display: flex; align-items: center; gap: 5px; margin-top: 12px; }
+.tm-unit-seats i { width: 16px; height: 16px; border: 1px solid var(--rule-2); }
+.tm-unit-seats i.is-here { background: var(--red); border-color: var(--red); }
+.tm-unit-seats span { margin-left: 6px; font: 400 10px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+/* easter egg: a record whose portrait hides a field photo — click the portrait to swap it */
+.tm-ph.has-egg { cursor: pointer; }
+.tm-ph .tm-egg-ph { position: absolute; inset: 0; animation: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; visibility: hidden; z-index: 1;
+  filter: grayscale(.2) contrast(1.05); transition: opacity .12s linear, visibility 0s linear .12s; }
+.tm-ph.egg-on .tm-egg-ph { opacity: 1; visibility: visible; transition: opacity .12s linear; }
+.tm-egg-stamp { position: absolute; z-index: 3; left: 50%; top: 50%; padding: 6px 10px; border: 3px solid var(--red); color: var(--red);
+  background: rgba(11, 10, 13, .55); font: 900 clamp(9px, 2.4vw, 12px)/1 var(--f-hx, "Archivo"), sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; max-width: 92%;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1.6); opacity: 0; pointer-events: none; transition: transform .22s cubic-bezier(.2, 1.6, .4, 1), opacity .1s linear; }
+.tm-ph.egg-on .tm-egg-stamp { transform: translate(-50%, 140%) rotate(-8deg) scale(1); opacity: 1; }
+.tm-ph.egg-glitch { animation: tmEggPh .32s steps(4) 1; }
+@keyframes tmEggPh { 25% { transform: translate(-4px, 1px); filter: hue-rotate(90deg) saturate(3); } 50% { transform: translate(3px, -2px); filter: invert(1); } 75% { transform: translate(-1px, 2px); filter: none; } }
+.evo-reduced .tm-ph.egg-glitch { animation: none; }
 .tm-ph.open { display: grid; place-items: center; text-align: center; }
 .tm-ph.open span { font: 600 12px/1.5 var(--f-mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .12em; }
 .tm-ph.open small { color: var(--ink-3); font-weight: 400; letter-spacing: .06em; text-transform: none; }
@@ -1513,6 +1535,20 @@ main.tn { overflow-x: clip; }
 .tz-card-tx strong { display: block; font: 800 12px var(--f-hx, "Archivo"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
 .tz-card-tx span { display: block; margin-top: 3px; font: 400 10px var(--f-mono); color: var(--dim); }
 .tz-card-tx em { display: block; margin-top: 6px; font: 400 9px var(--f-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--red-soft); }
+/* committee units carry no portrait: a short domain slip replaces the photo block */
+.tz-card.is-slip { box-shadow: 8px 8px 0 var(--blue, #2200fc); }
+.tz-slip-hd { position: relative; padding: 9px 11px 11px; border-bottom: 2px solid var(--paper);
+  background: repeating-linear-gradient(-45deg, #15131a 0 10px, #0f0e13 10px 20px); }
+.tz-slip-hd i { display: inline-block; padding: 2px 6px; background: var(--red); color: #fff; font: 700 9px var(--f-mono); letter-spacing: .1em; font-style: normal; }
+.tz-slip-hd small { float: right; margin-top: 3px; font: 400 9px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.tz-slip-hd b { display: block; margin-top: 12px; font: 900 26px/1 var(--f-hx, "Archivo"), sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: var(--paper); }
+.tz-slip-seats { display: flex; gap: 4px; margin-top: 9px; }
+.tz-slip-seats span { width: 14px; height: 14px; border: 1px solid rgba(239, 234, 226, .45); }
+.tz-slip-seats span.is-here { background: var(--red); border-color: var(--red); }
+.tz-slip-to { list-style: none; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px solid rgba(239, 234, 226, .14);
+  font: 400 9.5px/1.6 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue-text, #8b7dff); }
+.tz-slip-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.tz-slip-tags span { border: 1px solid rgba(239, 234, 226, .2); padding: 1px 5px; font: 400 9px var(--f-mono); color: var(--dim); }
 .tq-shot.has-photo { aspect-ratio: 5 / 4; }
 .tq-shot.has-photo::before { display: none; }
 .tq-past .tn-sumwrap, .tq-past .tq-legend { display: none; }
@@ -1708,7 +1744,7 @@ window.EVO=window.EVO||{};
         Adding the 2027 roster = add "2027" to `years` of whoever continues,
         copy a slot for whoever is new, add "2027" to `years` below.
      5. `layer` decides which tier the unit sits in, and nothing else:
-          committee  = tier 4, the bottom row (the widest layer, 10 slots)
+          committee  = tier 4, the bottom row (the widest layer)
           board      = tier 3, the board members: project, review, marketing
                        and program heads and vice heads
           core       = tier 2, the core team: the office bearers
@@ -1745,32 +1781,27 @@ window.TEAM = {
     { key: "president", label: "President",       group: "Core team",        note: "the output",             type: "output" }
   ],
 
-  /* 2026-27. Names are placeholders: fill `name`, add `photo: "assets/team/<name>.png"`.
+  /* 2026-27. Names are placeholders: fill `name`, add `photo: "assets/team/<name>.webp"` (lossless WebP; PNG also works).
      Committee members route to the vice chair of their domain, or to the chair if it has none. */
   people: [
-    { id: "004-29", name: "", role: "President", layer: "president", domain: "Club direction", tags: ["president", "decisions", "represents the club"] },
-    { id: "004-30", name: "", role: "Vice President", layer: "vp", domain: "Operations", tags: ["vice president", "operations", "stands in"] },
-    { id: "004-31", name: "", role: "Secretary", layer: "office", domain: "Records", tags: ["office bearer", "minutes", "the paperwork"] },
-    { id: "004-32", name: "", role: "Treasurer", layer: "office", domain: "Finance", tags: ["office bearer", "budget", "the books"] },
-    { id: "004-33", name: "", role: "Project Chair", layer: "chair", domain: "Projects", tags: ["board", "builds", "chair"] },
-    { id: "004-34", name: "", role: "Marketing Chair", layer: "chair", domain: "Marketing", tags: ["board", "reach", "chair"] },
-    { id: "004-47", name: "", role: "Program Chair", layer: "chair", domain: "Programs", tags: ["board", "events", "chair"] },
-    { id: "004-35", name: "", role: "Review Chair", layer: "chair", domain: "Review", tags: ["board", "quality", "chair"] },
-    { id: "004-36", name: "", role: "Vice Project Chair", layer: "vchair", domain: "Projects", tags: ["board", "builds", "vice chair"] },
-    { id: "004-37", name: "", role: "Vice Marketing Chair", layer: "vchair", domain: "Marketing", tags: ["board", "reach", "vice chair"] },
-    { id: "004-48", name: "", role: "Vice Program Chair", layer: "vchair", domain: "Programs", tags: ["board", "events", "vice chair"] },
-    { id: "004-38", name: "", role: "Committee Member", layer: "committee", domain: "Projects", tags: ["committee", "projects"] },
-    { id: "004-39", name: "", role: "Committee Member", layer: "committee", domain: "Projects", tags: ["committee", "projects"] },
-    { id: "004-40", name: "", role: "Committee Member", layer: "committee", domain: "Projects", tags: ["committee", "projects"] },
-    { id: "004-41", name: "", role: "Committee Member", layer: "committee", domain: "Marketing", tags: ["committee", "marketing"] },
-    { id: "004-42", name: "", role: "Committee Member", layer: "committee", domain: "Marketing", tags: ["committee", "marketing"] },
-    { id: "004-43", name: "", role: "Committee Member", layer: "committee", domain: "Marketing", tags: ["committee", "marketing"] },
-    { id: "004-49", name: "", role: "Committee Member", layer: "committee", domain: "Programs", tags: ["committee", "programs"] },
-    { id: "004-50", name: "", role: "Committee Member", layer: "committee", domain: "Programs", tags: ["committee", "programs"] },
-    { id: "004-51", name: "", role: "Committee Member", layer: "committee", domain: "Programs", tags: ["committee", "programs"] },
-    { id: "004-44", name: "", role: "Committee Member", layer: "committee", domain: "Review", tags: ["committee", "review"] },
-    { id: "004-45", name: "", role: "Committee Member", layer: "committee", domain: "Review", tags: ["committee", "review"] },
-    { id: "004-46", name: "", role: "Committee Member", layer: "committee", domain: "Review", tags: ["committee", "review"] }
+    { id: "004-29", name: "Roshi Ranjan", short: "Roshi", photo: "assets/team/2026-27/roshi.webp", role: "President", layer: "president", domain: "Club direction", tags: ["3rd yr · AIML", "president", "decisions", "represents the club"] },
+    { id: "004-30", name: "Prajval M", short: "Prajval", photo: "assets/team/2026-27/prajval.webp", role: "Vice President", layer: "vp", domain: "Operations", tags: ["3rd yr · CSE", "vice president", "operations", "stands in"] },
+    { id: "004-31", name: "Abhishek A Deshpande", short: "Abhishek", photo: "assets/team/2026-27/abhishek.webp", egg: "assets/egg/abhishek.jpg", role: "Secretary", layer: "office", domain: "Records", tags: ["3rd yr · CSE", "office bearer", "minutes", "the paperwork"] },
+    { id: "004-32", name: "Mohammed Saqib Junaid Khan", short: "Saqib", photo: "assets/team/2026-27/saqib.webp", role: "Treasurer", layer: "office", domain: "Finance", tags: ["3rd yr · EEE", "office bearer", "budget", "the books"] },
+    { id: "004-33", name: "Pranav Shantagiri", short: "Pranav", photo: "assets/team/2026-27/pranav.webp", role: "Project Chair", layer: "chair", domain: "Projects", tags: ["2nd yr · CSE", "board", "builds", "chair"] },
+    { id: "004-34", name: "S A Harsha Vardhan", short: "Harsha", photo: "assets/team/2026-27/harsha.webp", role: "Marketing Chair", layer: "chair", domain: "Marketing", tags: ["2nd yr · ECE", "board", "reach", "chair"] },
+    { id: "004-47", name: "PS Chakradhar", short: "Chakradhar", photo: "assets/team/2026-27/chakradhar.webp", role: "Program Chair", layer: "chair", domain: "Programs", tags: ["3rd yr · CSE", "board", "events", "chair"] },
+    { id: "004-35", name: "N Shashank", short: "Shashank", photo: "assets/team/2026-27/shashank.webp", role: "Review Chair", layer: "chair", domain: "Review", tags: ["2nd yr · AIML", "board", "quality", "chair"] },
+    { id: "004-36", name: "Vaibhav R", short: "Vaibhav", photo: "assets/team/2026-27/vaibhav.webp", role: "Vice Project Chair", layer: "vchair", domain: "Projects", tags: ["3rd yr · AIML", "board", "builds", "vice chair"] },
+    { id: "004-37", name: "Sathvika D", short: "Sathvika", photo: "assets/team/2026-27/sathvika.webp", role: "Vice Marketing Chair", layer: "vchair", domain: "Marketing", tags: ["2nd yr · AIML", "board", "reach", "vice chair"] },
+    { id: "004-48", name: "Darshan DK", short: "Darshan", photo: "assets/team/2026-27/darshan.webp", role: "Vice Program Chair", layer: "vchair", domain: "Programs", tags: ["3rd yr · CSE", "board", "events", "vice chair"] },
+    { id: "004-38", name: "Milan Xavier", short: "Milan", role: "Committee Member", layer: "committee", domain: "Projects", tags: ["1st yr · CSE", "committee", "projects"] },
+    { id: "004-39", name: "Shitij", short: "Shitij", role: "Committee Member", layer: "committee", domain: "Projects", tags: ["2nd yr · AIML", "committee", "projects"] },
+    { id: "004-41", name: "Shaun Jijo", short: "Shaun", role: "Committee Member", layer: "committee", domain: "Marketing", tags: ["2nd yr · ECE", "committee", "marketing"] },
+    { id: "004-42", name: "Samritha S", short: "Samritha", role: "Committee Member", layer: "committee", domain: "Marketing", tags: ["1st yr · AIML", "committee", "marketing"] },
+    { id: "004-49", name: "Sandhya N", short: "Sandhya", role: "Committee Member", layer: "committee", domain: "Programs", tags: ["1st yr · AIML", "committee", "programs"] },
+    { id: "004-50", name: "Shriya S Gaikwad", short: "Shriya", role: "Committee Member", layer: "committee", domain: "Programs", tags: ["1st yr · AIML", "committee", "programs"] },
+    { id: "004-44", name: "Ojal Astikar", short: "Ojal", role: "Committee Member", layer: "committee", domain: "Review", tags: ["2nd yr · ECE", "committee", "review"] }
   ],
 
   /* earlier batches: shown as one archival plate. Add `photo` for a real group photo; until then the
@@ -1778,9 +1809,9 @@ window.TEAM = {
   past: {
     "2025-26": {
       photo: "assets/team/2025-26.jpg",
-      back: [["Shenaaya", "Board", "assets/team/shenaaya.png"], ["Yashaswini", "Board", "assets/team/yashaswini.png"], ["Atulya", "Board", "assets/team/atulya.png"],
-             ["Abhishek", "Board", "assets/team/abhishek.png"], ["Saqib Junaid", "Board", "assets/team/saqib.png"], ["Raveen", "Board", "assets/team/raveen.png"], ["Prajwal", "Board", "assets/team/prajwal.png"]],
-      front: [["Shivani", "President", "assets/team/shivani.png"], ["Ricky", "Vice President", "assets/team/ricky.png"], ["Arangan", "Secretary", "assets/team/arangan.png"], ["Sanjay", "Treasurer", "assets/team/sanjay.png"]]
+      back: [["Shenaaya", "Board", "assets/team/shenaaya.webp"], ["Yashaswini", "Board", "assets/team/yashaswini.webp"], ["Atulya", "Board", "assets/team/atulya.webp"],
+             ["Abhishek", "Board", "assets/team/abhishek.webp"], ["Saqib Junaid", "Board", "assets/team/saqib.webp"], ["Raveen", "Board", "assets/team/raveen.webp"], ["Prajwal", "Board", "assets/team/prajwal.webp"]],
+      front: [["Shivani", "President", "assets/team/shivani.webp"], ["Ricky", "Vice President", "assets/team/ricky.webp"], ["Arangan", "Secretary", "assets/team/arangan.webp"], ["Sanjay", "Treasurer", "assets/team/sanjay.webp"]]
     }
   }
 };
@@ -1811,7 +1842,7 @@ window.TEAM = {
   function open(p) { return !p.name || /to be announced/i.test(p.name); }
   function inYear(p) { return YEAR === CURRENT; }
   function ofLayer(k) { return PEOPLE.filter(function (p) { return p.layer === k; }); }
-  function first(p) { return open(p) ? p.id : p.name.split(" ")[0]; }
+  function first(p) { return open(p) ? p.id : (p.short || p.name.split(" ")[0]); }
   function seat(p) { return "Name pending"; }
   function asset(u) { return EVO.asset ? EVO.asset(u) : u; }
   function hash(s) {
@@ -1940,6 +1971,8 @@ window.TEAM = {
   function showCard(id) {
     var p = BY[id], g = pos[id]; if (!cardEl || !p || !g || !svg) return;
     var empty = open(p), I = ins(id), O = outs(id);
+    if (p.layer === "committee") return showSlip(p, g, empty, O);
+    cardEl.classList.remove("is-slip");
     cardEl.innerHTML = '<div class="tz-card-ph">' + (p.photo && !empty ? '<img src="' + esc(asset(p.photo)) + '" alt="">' : "<b>" + esc(initials(p)) + "</b>") + "<i>" + esc(p.id) + "</i></div>" +
       '<div class="tz-card-tx"><strong>' + esc(p.role) + "</strong><span>" + esc(empty ? "name pending" : p.name) + "</span><em>L" + (lidx(p) + 1) + " " + esc(LTYPE[p.layer]) + " · in " + I.length + " · out " + O.length + "</em></div>";
     var r = svg.getBoundingClientRect(), nr = net.getBoundingClientRect(), k = r.width / W;
@@ -1950,6 +1983,26 @@ window.TEAM = {
     cardEl.style.top = Math.max(8, Math.min(py, r.height - 300)) + "px";
     cardEl.classList.add("is-on");
   }
+  // committee members have no portraits: a compact domain slip instead of the photo card —
+  // the domain as the headline, the unit's seat among its domain peers, and where it reports
+  function showSlip(p, g, empty, O) {
+    var peers = ofLayer("committee").filter(function (q) { return q.domain === p.domain; }), at = peers.indexOf(p);
+    var seats = peers.map(function (q, i) { return '<span class="' + (i === at ? "is-here" : "") + '"></span>'; }).join("");
+    var to = O.map(function (q) { return "<li>→ " + esc(q.role) + "</li>"; }).join("");
+    var tags = (p.tags || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+    cardEl.classList.add("is-slip");
+    cardEl.innerHTML = '<div class="tz-slip-hd"><i>' + esc(p.id) + "</i><small>committee · " + pad2(at + 1) + " / " + pad2(peers.length) + "</small>" +
+      "<b>" + esc(p.domain) + '</b><div class="tz-slip-seats">' + seats + "</div></div>" +
+      '<div class="tz-card-tx"><strong>' + esc(empty ? "Committee member" : p.name) + "</strong><span>" + esc(empty ? "name pending" : p.role) + "</span>" +
+      (to ? '<ul class="tz-slip-to">' + to + "</ul>" : "") + (tags ? '<div class="tz-slip-tags">' + tags + "</div>" : "") + "</div>";
+    var r = svg.getBoundingClientRect(), nr = net.getBoundingClientRect(), k = r.width / W, cw = 200, h = cardEl.offsetHeight || 190;
+    var px = (g.x + g.s / 2) * k + (r.left - nr.left) + 18, py = g.cy * k + (r.top - nr.top) - h + 24;
+    if (px > nr.width - cw - 12) px = (g.x - g.s / 2) * k + (r.left - nr.left) - cw - 18;
+    cardEl.style.left = Math.max(8, px) + "px";
+    cardEl.style.top = Math.max(8, py) + "px";
+    cardEl.classList.add("is-on");
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function hideCard() { if (cardEl) cardEl.classList.remove("is-on"); }
   function summary() {
     var tb = document.querySelector("[data-sum]"), tf = document.querySelector("[data-sumfoot]"); if (!tb) return;
@@ -1984,6 +2037,26 @@ window.TEAM = {
 
   /* ============================================================ tokens + HUD */
   var packets = [], raf = 0, visible = true, ambientT = 0, spikeT = 1.2, last = 0;
+  // perf: the sheet only animates while it is on screen, the tab is showing, and someone has touched the
+  // page in the last IDLE_MS. Ambient motion is paced to ~30fps; moving dots read a precomputed track.
+  var inView = true, tabShown = !document.hidden, lastInput = performance.now(), idle = false, lastPaint = 0;
+  var IDLE_MS = 30000, FRAME_MS = 32, TRACK_N = 64;
+  function syncVisible() { visible = inView && tabShown; if (svg) { if (visible && !idle) svg.unpauseAnimations(); else svg.pauseAnimations(); } if (visible) kick(); }
+  function wake() {
+    lastInput = performance.now();
+    if (idle) { idle = false; syncVisible(); }
+  }
+  // sample each wire once, so a moving dot costs two array reads instead of two getPointAtLength calls
+  function track(w) {
+    var pts = new Float32Array((TRACK_N + 1) * 2);
+    for (var i = 0; i <= TRACK_N; i++) { var p = w.el.getPointAtLength(w.len * i / TRACK_N); pts[i * 2] = p.x; pts[i * 2 + 1] = p.y; }
+    w.pts = pts;
+  }
+  function trackAt(w, u) {
+    if (!w.pts) track(w);
+    var f = Math.max(0, Math.min(1, u)) * TRACK_N, i = Math.min(TRACK_N - 1, f | 0), k = f - i, p = w.pts;
+    return { x: p[i * 2] + (p[i * 2 + 2] - p[i * 2]) * k, y: p[i * 2 + 1] + (p[i * 2 + 3] - p[i * 2 + 1]) * k };
+  }
   var hud = {}, tok = 0, arrivals = [], loss = 0.693, hudT = 0, dirNow = 0, glintT = 0, sparkT = 0, spark = [], LT = {}, lossH = [];
   function spawn(w, dur, cls, onDone) {
     var g = el("g", {}, gPk);
@@ -2004,7 +2077,8 @@ window.TEAM = {
     hud.tok.textContent = pad3(tok);
     hud.loss.textContent = loss.toFixed(3);
     if (svg) LAYERS.forEach(function (l) {
-      var t = svg.querySelector('[data-rl="' + l.key + '"]');
+      var t = hud.rl && hud.rl[l.key];
+      if (t === undefined) { hud.rl = hud.rl || {}; t = hud.rl[l.key] = svg.querySelector('[data-rl="' + l.key + '"]'); }
       if (t) { var n = +t.getAttribute("data-n"); t.textContent = n + (n === 1 ? " unit" : " units") + " \u00b7 " + (LT[l.key] || 0) + " tok"; }
     });
     if (hud.spark && spark.length > 1) {
@@ -2027,9 +2101,16 @@ window.TEAM = {
     if (!d) flow(-1);
   }
   function frame(now) {
-    raf = 0;
-    var real = last ? Math.min(1, (now - last) / 1000) : 0.016, dt = Math.min(0.05, real); last = now;
-    if (!REDUCED && visible && svg) {
+    // -1 = "a frame is running": spawn() → kick() from inside this frame must not schedule a second loop.
+    // (It used to, once per spawned token — the loops piled up and the page slowed the longer it was open.)
+    raf = -1;
+    if (!idle && now - lastInput > IDLE_MS && !passTimers.length) { idle = true; syncVisible(); }
+    var ambient = !REDUCED && !idle;
+    // ~30fps is plenty for drifting tokens; a pass (dirNow) still gets every frame
+    if (last && !dirNow && now - lastPaint < FRAME_MS) { raf = visible && svg && (packets.length || ambient) ? requestAnimationFrame(frame) : 0; return; }
+    lastPaint = now;
+    var real = last ? Math.min(1, (now - last) / 1000) : 0.016, dt = Math.min(0.1, real); last = now;
+    if (ambient && visible && svg) {
       ambientT -= real;
       if (ambientT <= 0 && packets.length < 26 && wires.length) {
         ambientT = 0.18 + Math.random() * 0.3;
@@ -2054,14 +2135,14 @@ window.TEAM = {
     for (var i = packets.length - 1; i >= 0; i--) {
       var k = packets[i]; k.t += dt / k.dur;
       var tt = Math.min(1, k.t), u = k.back ? 1 - tt : tt;
-      var pt = k.w.el.getPointAtLength(k.w.len * u);
-      var ut = Math.max(0, Math.min(1, k.back ? u + 0.09 : u - 0.09)), pt2 = k.w.el.getPointAtLength(k.w.len * ut);
+      var pt = trackAt(k.w, u);
+      var ut = Math.max(0, Math.min(1, k.back ? u + 0.09 : u - 0.09)), pt2 = trackAt(k.w, ut);
       k.head.setAttribute("x", (pt.x - 2.5).toFixed(1)); k.head.setAttribute("y", (pt.y - 2.5).toFixed(1));
       k.tail.setAttribute("x1", pt2.x.toFixed(1)); k.tail.setAttribute("y1", pt2.y.toFixed(1)); k.tail.setAttribute("x2", pt.x.toFixed(1)); k.tail.setAttribute("y2", pt.y.toFixed(1));
       if (k.t >= 1) { k.el.remove(); packets.splice(i, 1); if (k.done) k.done(k.w, k.back); }
     }
     hudT -= real; if (hudT <= 0) { hudT = 0.25; paintHud(now); }
-    if (visible && svg && (packets.length || !REDUCED)) raf = requestAnimationFrame(frame); else last = 0;
+    if (visible && svg && (packets.length || ambient)) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
   }
   function kick() { if (!raf && visible && svg) raf = requestAnimationFrame(frame); }
   function spike() {
@@ -2115,6 +2196,7 @@ window.TEAM = {
   function say(t) { cap.innerHTML = '<span class="tm-chip">pass</span> ' + esc(t); }
   function pass(dir) {
     if (!svg) return;
+    wake();
     passTimers.forEach(clearTimeout); passTimers = [];
     var steps = LAYERS.length - 1, STEP = REDUCED ? 0 : 800;
     [].forEach.call(document.querySelectorAll("[data-pass]"), function (b) { b.classList.toggle("is-on", +b.getAttribute("data-pass") === dir); });
@@ -2178,6 +2260,15 @@ window.TEAM = {
     if (!list.length) return '<span class="tm-none">—</span>';
     return list.map(function (q) { return '<button type="button" class="tm-pc" data-go="' + esc(q.id) + '">' + face(q) + esc(open(q) ? q.id : first(q)) + "</button>"; }).join("");
   }
+  // committee units carry no portrait: the record opens on a short domain plate instead of the photo frame
+  function unitPlate(p) {
+    var peers = ofLayer("committee").filter(function (q) { return q.domain === p.domain; }), at = peers.indexOf(p);
+    var seats = peers.map(function (q, i) { return '<i class="' + (i === at ? "is-here" : "") + '"></i>'; }).join("");
+    return '<div class="tm-unit"><b class="tm-ph-tag">ID · ' + esc(p.id) + '</b><b class="tm-ph-yr">' + esc(YEAR) + "</b>" +
+      "<small>committee · " + esc(p.domain) + " desk</small><strong>" + esc(p.domain) + "</strong>" +
+      '<div class="tm-unit-seats">' + seats + "<span>seat " + pad2(at + 1) + " / " + pad2(peers.length) + "</span></div>" +
+      '<i class="tm-ph-scan"></i></div>';
+  }
   function record(id) {
     var p = BY[id]; if (!p) return;
     if (panel.hidden) lastFocus = document.activeElement;
@@ -2193,10 +2284,12 @@ window.TEAM = {
       '<div class="tm-rh"><span>Record ' + esc(p.id) + " · " + esc(LNAME[p.layer]) + " · L" + (li + 1) + "/" + LAYERS.length + "</span>" + barcode(p.id) +
         '<button type="button" class="tm-x" data-close aria-label="Close record">×</button></div>' +
       '<div class="tm-pbody">' +
-        '<div class="tm-ph' + (empty || !p.photo ? " open" : "") + '">' +
+        (p.layer === "committee" ? unitPlate(p) :
+        '<div class="tm-ph' + (empty || !p.photo ? " open" : "") + (p.egg && p.photo && !empty ? " has-egg" : "") + '">' +
           (empty || !p.photo ? "<span>" + "portrait pending<br><small>name to come \u00b7 " + esc(YEAR) + "</small>" + "</span>" : '<img src="' + esc(asset(p.photo)) + '" alt="' + esc(p.name) + '">') +
           '<b class="tm-ph-tag">ID · ' + esc(p.id) + "</b><b class=\"tm-ph-yr\">" + esc(YEAR) + "</b><i class=\"tm-ph-scan\"></i>" +
-        "</div>" +
+          (p.egg && p.photo && !empty ? '<img class="tm-egg-ph" src="' + esc(asset(p.egg)) + '" alt=""><b class="tm-egg-stamp">field photo · identity unverified</b>' : "") +
+        "</div>") +
         '<h2>' + esc(empty ? seat(p) : p.name) + "</h2>" +
         '<p class="tm-role">' + esc(p.role) + (p.domain ? " · " + esc(p.domain) : "") + "</p>" +
         '<dl class="tm-strip"><div><dt>layer</dt><dd>' + esc(LTYPE[p.layer]) + '</dd></div><div><dt>in</dt><dd>' + I.length + '</dd></div><div><dt>out</dt><dd>' + O.length +
@@ -2290,6 +2383,8 @@ window.TEAM = {
     [].forEach.call(document.querySelectorAll("[data-pass]"), function (b) { b.addEventListener("click", function () { pass(+b.getAttribute("data-pass")); }); });
     panel.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) { close(); return; }
+      var eg = e.target.closest(".tm-ph.has-egg");
+      if (eg) { eg.classList.remove("egg-glitch"); void eg.offsetWidth; eg.classList.add("egg-glitch"); eg.classList.toggle("egg-on"); return; }
       var go = e.target.closest("[data-go]"); if (go) { record(go.getAttribute("data-go")); return; }
       var st = e.target.closest("[data-step]"); if (st) step(+st.getAttribute("data-step"));
     });
@@ -2297,8 +2392,9 @@ window.TEAM = {
       if (e.key === "Escape") close();
       else if (cur && !panel.hidden && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !/input|textarea/i.test((document.activeElement || {}).tagName)) { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
     });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting && YEAR === CURRENT; if (visible) kick(); }).observe(net);
-    document.addEventListener("visibilitychange", function () { visible = !document.hidden; if (visible) kick(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting && YEAR === CURRENT; syncVisible(); }).observe(net);
+    document.addEventListener("visibilitychange", function () { tabShown = !document.hidden; syncVisible(); });
+    ["pointermove", "pointerdown", "wheel", "keydown", "touchstart", "scroll"].forEach(function (t) { window.addEventListener(t, wake, { passive: true }); });
     kick();
   }
 
@@ -4489,7 +4585,8 @@ window.TEAM = {
   var EVENTS = [
     ["CodeFather", "Jun 2024", "completed", "—"],
     ["Chakravyuh 2024", "26–27 Nov 2024", "completed", "200+ participants"],
-    ["Intellect Ascent", "28 Mar 2025", "completed", "—"]
+    ["Intellect Ascent", "28 Mar 2025", "completed", "—"],
+    ["Wanted Level VI", "23 Nov 2026", "completed", "₹3,000 prize pool"]
   ];
   // Rosters by academic year. 2025-26 is the verified batch; 2026-27 is announced, names to come.
   var ROLES = [
@@ -4500,12 +4597,12 @@ window.TEAM = {
     ["Board Member", "Saqib Junaid"], ["Board Member", "Raveen"],
     ["Board Member", "Prajwal"]
   ];
-  var ROSTER_YEAR = "2025-26";   // the batch `members` shows by default
+  var ROSTER_YEAR = "2026-27";   // the batch `members` and `team` show by default: the current one
   var ROSTERS = {
     "2025-26": ROLES,
-    "2026-27": [["President", ""], ["Vice President", ""], ["Secretary", ""], ["Treasurer", ""],
-                ["Project Chair", ""], ["Marketing Chair", ""], ["Review Chair", ""],
-                ["Program Chair", ""], ["Vice Project Chair", ""], ["Vice Marketing Chair", ""], ["Vice Program Chair", ""]]
+    "2026-27": [["President", "Roshi Ranjan"], ["Vice President", "Prajval M"], ["Secretary", "Abhishek A Deshpande"], ["Treasurer", "Mohammed Saqib Junaid Khan"],
+                ["Project Chair", "Pranav Shantagiri"], ["Marketing Chair", "S A Harsha Vardhan"], ["Review Chair", "N Shashank"],
+                ["Program Chair", "PS Chakradhar"], ["Vice Project Chair", "Vaibhav R"], ["Vice Marketing Chair", "Sathvika D"], ["Vice Program Chair", "Darshan DK"]]
   };
   // "2026", "25-26", "2025/26" … all resolve to a known batch
   function rosterYear(y) {
@@ -5663,7 +5760,8 @@ window.TEAM = {
     archive: { d: "the archive, file 003", run: function () { offer("archive"); } },
     gallery: { hidden: true, d: "alias of archive", run: function () { offer("archive"); } },
     // `team` is the page, `members` is the roster: two commands, two different answers
-    team:    { d: "the network, file 004", run: function () { offer("team"); } },
+    team:    { d: "the current members, and the network (file 004)", run: function () { CMDS.members.run(""); print([""]); offer("team"); } },
+    teams:   { hidden: true, d: "", run: function () { CMDS.team.run(); } },
     arcade: { d: "five tiny games", run: function (arg) { arcadeOpen(arg); } },
     clear: { d: "wipe the screen", run: function () { queue.length = 0; body.innerHTML = ""; } },
     neofetch: { d: "print the banner again", run: function () { banner(); } },

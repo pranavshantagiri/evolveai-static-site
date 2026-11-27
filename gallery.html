@@ -12,7 +12,7 @@
 <meta name="author" content="-pranav shantagiri">
 <title>Evolve.AI — The Archive</title>
 <meta name="description" content="File 003 — the Evolve.AI archive. Workshops, hackathons, seminars and competitions at New Horizon College of Engineering.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -952,6 +952,19 @@ html[data-era="terminal"] .evo-cursor, html[data-era="desktop"] .evo-cursor { op
 .vx-count small { font-size: 8px; letter-spacing: .16em; color: rgba(236, 233, 255, .4); }
 .vx-count b { color: var(--paper); font-variant-numeric: tabular-nums; }
 
+/* the second line: event files with posters but no photographs, opened on request */
+.vx-alt { display: flex; align-items: stretch; flex-wrap: wrap; gap: 0; margin-top: 14px; border: 1px solid rgba(239, 234, 226, .22); background: #0b0a0d; }
+.vx-alt-k { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 14px; border-right: 1px solid rgba(239, 234, 226, .16);
+  font: 800 10px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+.vx-alt-k small { font: 400 9px var(--f-mono); letter-spacing: .08em; text-transform: none; color: rgba(236, 233, 255, .42); }
+.vx-alt button { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 0; border-right: 1px solid rgba(239, 234, 226, .16); background: none;
+  color: var(--paper); font: 600 11px var(--f-mono); letter-spacing: .04em; text-align: left; cursor: pointer; transition: background .15s linear, color .15s linear; }
+.vx-alt button b { padding: 2px 6px; background: var(--red); color: #fff; font-size: 9px; letter-spacing: .1em; }
+.vx-alt button span { color: rgba(236, 233, 255, .5); font-weight: 400; }
+.vx-alt button:hover, .vx-alt button:focus-visible { background: rgba(239, 234, 226, .9); color: #0b0a0d; outline: none; }
+.vx-alt button:hover span, .vx-alt button:focus-visible span { color: rgba(11, 10, 13, .6); }
+.vx-alt button.vx-alt-back { margin-left: auto; border-right: 0; border-left: 1px solid rgba(239, 234, 226, .16); color: var(--red-soft, #ff3d68); }
+.vx-alt button[aria-current="true"] { background: rgba(252, 0, 64, .14); }
 .vx-stage { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr) 150px; height: clamp(520px, 62vh, 640px);
   border: 2px solid rgba(239, 234, 226, .85); background: #08070b; box-shadow: 9px 9px 0 var(--red); overflow: hidden; outline: none; }
 .vx-stage:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
@@ -1169,7 +1182,7 @@ html[data-era="terminal"] .evo-cursor, html[data-era="desktop"] .evo-cursor { op
       <span class="ga-tag">File 003 · The archive</span>
       <h1 class="ga-title">The<br><em>archive</em></h1>
       <p class="ga-manifest">
-        dataset: <b>evolve.ai/archive</b> · <span data-count>0</span> exposures · <span>05 event files</span><br>
+        dataset: <b>evolve.ai/archive</b> · <span data-count>0</span> exposures · <span>06 event files</span><br>
         Workshops, hackathons and everything we built — New Horizon College of Engineering.
       </p>
     </header>
@@ -1177,7 +1190,7 @@ html[data-era="terminal"] .evo-cursor, html[data-era="desktop"] .evo-cursor { op
     <section class="ga-events vx" id="events" tabindex="-1" aria-labelledby="vx-title">
       <div class="vx-h">
         <h2 id="vx-title">Events <span>//</span> the roll</h2>
-        <span class="vx-sub">05 files · 2023 → 2025 · ↑ ↓, drag, or pick a date on the spine</span>
+        <span class="vx-sub" data-vx-sub>↑ ↓, drag, or pick a date on the spine</span>
         <div class="vx-nav">
           <button type="button" data-vx-prev aria-label="Previous event file">↑</button>
           <span class="vx-count" aria-live="polite"><small>FILE</small><b data-vx-count>01 / 05</b></span>
@@ -1190,6 +1203,7 @@ html[data-era="terminal"] .evo-cursor, html[data-era="desktop"] .evo-cursor { op
         <div class="vx-drum" data-vx-drum></div>
         <div class="vx-film" data-vx-film aria-label="Exposures in this file"></div>
       </div>
+      <div class="vx-alt" data-vx-alt hidden></div>
     </section>
 
     <div class="ga-filters" role="group" aria-label="Filter by class or event"></div>
@@ -1367,12 +1381,34 @@ window.EVO=window.EVO||{};
 ;/* ---- src/data/gallery.js ---- · -pranav shantagiri */
 /* Evolve.AI — the archive manifest.
    -------------------------------------------------------------------------
-   Photographs live at assets/gallery/<file>, grouped into three event sets.
+   Photographs live at assets/gallery/<file>, grouped into event sets.
    A missing file still renders as a designed empty frame.
    ------------------------------------------------------------------------- */
 window.GALLERY = {
   classes: ["Workshops", "Hackathons", "Seminars", "Competitions", "Talks", "Community"],
   items: [
+    /* ---- Wanted Level VI --------------------------------------------- */
+    { id: "003-F01", file: "wantedlevel-01.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "The court fills up", tags: ["crowd", "venue"], big: true },
+    { id: "003-F02", file: "wantedlevel-02.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "The briefing", tags: ["host", "briefing"] },
+    { id: "003-F03", file: "wantedlevel-03.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Teams take the stands", tags: ["crowd", "teams"] },
+    { id: "003-F04", file: "wantedlevel-04.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Mission Mayhem: teams assemble", tags: ["round 1", "teams"] },
+    { id: "003-F05", file: "wantedlevel-05.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Huddle over the clue", tags: ["round 1", "teams"] },
+    { id: "003-F06", file: "wantedlevel-06.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Cracking it on a phone", tags: ["round 1", "teams"] },
+    { id: "003-F07", file: "wantedlevel-07.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Heads down", tags: ["round 1", "teams"] },
+    { id: "003-F08", file: "wantedlevel-08.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Laptops out in the stands", tags: ["round 2", "laptops"] },
+    { id: "003-F09", file: "wantedlevel-09.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Project Blackbox", tags: ["round 2", "laptops"] },
+    { id: "003-F10", file: "wantedlevel-10.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "A team that's clearly winning", tags: ["round 2", "teams"], big: true },
+    { id: "003-F11", file: "wantedlevel-11.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Debugging together", tags: ["round 2", "laptops"] },
+    { id: "003-F12", file: "wantedlevel-12.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Over one screen", tags: ["round 2", "laptops"] },
+    { id: "003-F13", file: "wantedlevel-13.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Almost there", tags: ["round 2", "teams"] },
+    { id: "003-F14", file: "wantedlevel-14.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Faculty walk-around", tags: ["faculty", "teams"] },
+    { id: "003-F15", file: "wantedlevel-15.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "On the floor, still building", tags: ["round 3", "laptops"] },
+    { id: "003-F16", file: "wantedlevel-16.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Contestants", tags: ["contestants", "portrait"] },
+    { id: "003-F17", file: "wantedlevel-17.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Three of the crew", tags: ["contestants", "portrait"] },
+    { id: "003-F18", file: "wantedlevel-18.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "Thumbs up after", tags: ["contestants", "portrait"] },
+    { id: "003-F19", file: "wantedlevel-19.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "On the mic", tags: ["host", "briefing"] },
+    { id: "003-F20", file: "wantedlevel-20.jpg", cls: "Competitions", event: "Wanted Level VI", date: "2026-11", title: "The full crew", tags: ["crew", "group"], big: true },
+
     /* ---- Mind Labs ---------------------------------------------------- */
     { id: "003-A01", file: "mindlabs-01.jpg", cls: "Workshops", event: "Mind Labs", date: "2023-12", title: "Session 01", tags: ["workshop", "lab"], big: true },
     { id: "003-A02", file: "mindlabs-02.jpg", cls: "Workshops", event: "Mind Labs", date: "2023-12", title: "Session 02", tags: ["workshop", "lab"] },
@@ -1389,7 +1425,6 @@ window.GALLERY = {
 
     /* ---- Code Mates --------------------------------------------------- */
     { id: "003-B01", file: "codemates-01.jpg", cls: "Workshops", event: "Code Mates", date: "2024-05", title: "Session 01", tags: ["workshop", "peers"], big: true },
-    { id: "003-B02", file: "codemates-02.jpg", cls: "Workshops", event: "Code Mates", date: "2024-05", title: "Session 02", tags: ["workshop", "peers"] },
     { id: "003-B03", file: "codemates-03.jpg", cls: "Workshops", event: "Code Mates", date: "2024-05", title: "Session 03", tags: ["workshop", "peers"] },
     { id: "003-B04", file: "codemates-04.jpg", cls: "Workshops", event: "Code Mates", date: "2024-05", title: "Session 04", tags: ["workshop", "peers"] },
     { id: "003-B05", file: "codemates-05.jpg", cls: "Workshops", event: "Code Mates", date: "2024-05", title: "Session 05", tags: ["workshop", "peers"] },
@@ -1410,7 +1445,7 @@ window.GALLERY = {
   ]
 };
 
-window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21.2,"l":"face","c":0.89}],"mindlabs-02.jpg":[],"mindlabs-03.jpg":[{"x":45.8,"y":68.8,"w":11.7,"h":15.6,"l":"face","c":0.91}],"mindlabs-04.jpg":[{"x":39.1,"y":2.1,"w":16.7,"h":18.3,"l":"person","c":0.93}],"mindlabs-05.jpg":[{"x":66.3,"y":12.0,"w":17.7,"h":23.6,"l":"face","c":0.93},{"x":14.8,"y":3.1,"w":14.6,"h":19.4,"l":"face","c":0.92}],"mindlabs-06.jpg":[{"x":55.3,"y":8.2,"w":9.6,"h":12.8,"l":"face","c":0.9},{"x":34.5,"y":15.3,"w":7.6,"h":10.1,"l":"face","c":0.89}],"mindlabs-07.jpg":[],"mindlabs-08.jpg":[{"x":23.2,"y":43.4,"w":52.2,"h":56.9,"l":"person","c":0.98},{"x":31.0,"y":7.1,"w":12.6,"h":16.8,"l":"face","c":0.91},{"x":5.2,"y":14.8,"w":7.0,"h":9.4,"l":"face","c":0.89}],"mindlabs-09.jpg":[{"x":64.5,"y":38.5,"w":10.7,"h":14.3,"l":"face","c":0.9},{"x":81.1,"y":38.8,"w":9.8,"h":10.7,"l":"person","c":0.9},{"x":49.5,"y":68.0,"w":9.7,"h":10.5,"l":"person","c":0.9},{"x":78.1,"y":54.9,"w":6.3,"h":8.5,"l":"face","c":0.89},{"x":40.5,"y":60.7,"w":5.4,"h":7.2,"l":"face","c":0.88}],"mindlabs-10.jpg":[{"x":10.4,"y":31.2,"w":12.8,"h":13.9,"l":"person","c":0.91}],"mindlabs-11.jpg":[{"x":25.9,"y":81.5,"w":7.2,"h":9.6,"l":"face","c":0.89},{"x":74.5,"y":32.8,"w":6.8,"h":9.1,"l":"face","c":0.89},{"x":74.6,"y":27.9,"w":5.4,"h":7.2,"l":"face","c":0.88}],"mindlabs-12.jpg":[{"x":28.4,"y":89.2,"w":12.0,"h":13.0,"l":"person","c":0.91},{"x":6.6,"y":59.0,"w":8.1,"h":10.8,"l":"face","c":0.89}],"codemates-01.jpg":[{"x":68.7,"y":10.9,"w":7.3,"h":19.5,"l":"face","c":0.89},{"x":31.6,"y":10.4,"w":6.8,"h":18.2,"l":"face","c":0.89},{"x":33.6,"y":29.7,"w":4.8,"h":12.8,"l":"face","c":0.88}],"codemates-02.jpg":[],"codemates-03.jpg":[{"x":74.5,"y":66.8,"w":18.4,"h":24.5,"l":"face","c":0.93},{"x":45.3,"y":80.9,"w":16.7,"h":22.2,"l":"face","c":0.93},{"x":29.3,"y":58.0,"w":11.2,"h":14.9,"l":"face","c":0.9},{"x":14.1,"y":64.8,"w":8.6,"h":11.5,"l":"face","c":0.89},{"x":17.6,"y":47.0,"w":6.0,"h":8.0,"l":"face","c":0.88}],"codemates-04.jpg":[{"x":59.6,"y":7.8,"w":17.6,"h":23.4,"l":"face","c":0.93},{"x":28.8,"y":60.2,"w":18.6,"h":20.3,"l":"person","c":0.93},{"x":40.1,"y":83.0,"w":7.8,"h":10.4,"l":"face","c":0.89},{"x":25.4,"y":72.2,"w":5.7,"h":7.6,"l":"face","c":0.88}],"codemates-05.jpg":[{"x":56.0,"y":27.4,"w":7.6,"h":10.1,"l":"face","c":0.89},{"x":43.5,"y":35.4,"w":7.4,"h":9.9,"l":"face","c":0.89}],"codemates-06.jpg":[{"x":92.4,"y":35.9,"w":7.2,"h":9.6,"l":"face","c":0.89},{"x":79.0,"y":63.9,"w":5.0,"h":6.6,"l":"face","c":0.88}],"codemates-07.jpg":[{"x":30.2,"y":23.8,"w":53.3,"h":58.0,"l":"person","c":0.98},{"x":50.9,"y":40.3,"w":13.4,"h":17.9,"l":"face","c":0.91},{"x":25.1,"y":40.8,"w":10.9,"h":14.6,"l":"face","c":0.9},{"x":55.5,"y":62.0,"w":7.0,"h":9.4,"l":"face","c":0.89}],"codefather-01.jpg":[{"x":54.0,"y":40.0,"w":16.6,"h":36.2,"l":"person","c":0.93},{"x":35.4,"y":11.8,"w":6.2,"h":16.7,"l":"face","c":0.88}],"codefather-02.jpg":[{"x":99.8,"y":16.9,"w":9.2,"h":12.3,"l":"face","c":0.9},{"x":33.2,"y":37.6,"w":9.4,"h":10.1,"l":"person","c":0.9},{"x":14.6,"y":13.1,"w":8.4,"h":11.2,"l":"face","c":0.89},{"x":65.4,"y":16.1,"w":8.1,"h":10.8,"l":"face","c":0.89},{"x":80.9,"y":15.4,"w":7.9,"h":10.6,"l":"face","c":0.89}],"codefather-03.jpg":[{"x":2.0,"y":4.2,"w":46.9,"h":51.2,"l":"person","c":0.98},{"x":80.9,"y":10.4,"w":9.5,"h":12.7,"l":"face","c":0.9},{"x":19.2,"y":22.2,"w":9.4,"h":12.5,"l":"face","c":0.9},{"x":50.5,"y":55.8,"w":8.6,"h":11.4,"l":"face","c":0.89},{"x":1.8,"y":27.1,"w":8.4,"h":11.2,"l":"face","c":0.89}],"codefather-04.jpg":[],"codefather-05.jpg":[{"x":20.9,"y":60.4,"w":34.5,"h":37.8,"l":"person","c":0.98},{"x":16.9,"y":15.0,"w":15.9,"h":21.1,"l":"face","c":0.92},{"x":33.6,"y":70.9,"w":9.7,"h":13.0,"l":"face","c":0.9},{"x":75.9,"y":41.5,"w":8.7,"h":11.6,"l":"face","c":0.89},{"x":52.4,"y":71.7,"w":8.2,"h":11.0,"l":"face","c":0.89}],"codefather-06.jpg":[{"x":39.8,"y":33.3,"w":20.9,"h":22.8,"l":"person","c":0.94}],"codefather-07.jpg":[],"codefather-08.jpg":[],"codefather-09.jpg":[{"x":81.8,"y":30.9,"w":10.9,"h":11.8,"l":"person","c":0.9},{"x":27.5,"y":35.4,"w":5.1,"h":6.8,"l":"face","c":0.88}],"codefather-10.jpg":[{"x":47.3,"y":17.9,"w":15.1,"h":16.7,"l":"person","c":0.92},{"x":6.1,"y":5.0,"w":8.5,"h":11.3,"l":"face","c":0.89}]};
+window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21.2,"l":"face","c":0.89}],"mindlabs-02.jpg":[],"mindlabs-03.jpg":[{"x":45.8,"y":68.8,"w":11.7,"h":15.6,"l":"face","c":0.91}],"mindlabs-04.jpg":[{"x":39.1,"y":2.1,"w":16.7,"h":18.3,"l":"person","c":0.93}],"mindlabs-05.jpg":[{"x":66.3,"y":12.0,"w":17.7,"h":23.6,"l":"face","c":0.93},{"x":14.8,"y":3.1,"w":14.6,"h":19.4,"l":"face","c":0.92}],"mindlabs-06.jpg":[{"x":55.3,"y":8.2,"w":9.6,"h":12.8,"l":"face","c":0.9},{"x":34.5,"y":15.3,"w":7.6,"h":10.1,"l":"face","c":0.89}],"mindlabs-07.jpg":[],"mindlabs-08.jpg":[{"x":23.2,"y":43.4,"w":52.2,"h":56.9,"l":"person","c":0.98},{"x":31.0,"y":7.1,"w":12.6,"h":16.8,"l":"face","c":0.91},{"x":5.2,"y":14.8,"w":7.0,"h":9.4,"l":"face","c":0.89}],"mindlabs-09.jpg":[{"x":64.5,"y":38.5,"w":10.7,"h":14.3,"l":"face","c":0.9},{"x":81.1,"y":38.8,"w":9.8,"h":10.7,"l":"person","c":0.9},{"x":49.5,"y":68.0,"w":9.7,"h":10.5,"l":"person","c":0.9},{"x":78.1,"y":54.9,"w":6.3,"h":8.5,"l":"face","c":0.89},{"x":40.5,"y":60.7,"w":5.4,"h":7.2,"l":"face","c":0.88}],"mindlabs-10.jpg":[{"x":10.4,"y":31.2,"w":12.8,"h":13.9,"l":"person","c":0.91}],"mindlabs-11.jpg":[{"x":25.9,"y":81.5,"w":7.2,"h":9.6,"l":"face","c":0.89},{"x":74.5,"y":32.8,"w":6.8,"h":9.1,"l":"face","c":0.89},{"x":74.6,"y":27.9,"w":5.4,"h":7.2,"l":"face","c":0.88}],"mindlabs-12.jpg":[{"x":28.4,"y":89.2,"w":12.0,"h":13.0,"l":"person","c":0.91},{"x":6.6,"y":59.0,"w":8.1,"h":10.8,"l":"face","c":0.89}],"codemates-01.jpg":[{"x":68.7,"y":10.9,"w":7.3,"h":19.5,"l":"face","c":0.89},{"x":31.6,"y":10.4,"w":6.8,"h":18.2,"l":"face","c":0.89},{"x":33.6,"y":29.7,"w":4.8,"h":12.8,"l":"face","c":0.88}],"codemates-03.jpg":[{"x":74.5,"y":66.8,"w":18.4,"h":24.5,"l":"face","c":0.93},{"x":45.3,"y":80.9,"w":16.7,"h":22.2,"l":"face","c":0.93},{"x":29.3,"y":58.0,"w":11.2,"h":14.9,"l":"face","c":0.9},{"x":14.1,"y":64.8,"w":8.6,"h":11.5,"l":"face","c":0.89},{"x":17.6,"y":47.0,"w":6.0,"h":8.0,"l":"face","c":0.88}],"codemates-04.jpg":[{"x":59.6,"y":7.8,"w":17.6,"h":23.4,"l":"face","c":0.93},{"x":28.8,"y":60.2,"w":18.6,"h":20.3,"l":"person","c":0.93},{"x":40.1,"y":83.0,"w":7.8,"h":10.4,"l":"face","c":0.89},{"x":25.4,"y":72.2,"w":5.7,"h":7.6,"l":"face","c":0.88}],"codemates-05.jpg":[{"x":56.0,"y":27.4,"w":7.6,"h":10.1,"l":"face","c":0.89},{"x":43.5,"y":35.4,"w":7.4,"h":9.9,"l":"face","c":0.89}],"codemates-06.jpg":[{"x":92.4,"y":35.9,"w":7.2,"h":9.6,"l":"face","c":0.89},{"x":79.0,"y":63.9,"w":5.0,"h":6.6,"l":"face","c":0.88}],"codemates-07.jpg":[{"x":30.2,"y":23.8,"w":53.3,"h":58.0,"l":"person","c":0.98},{"x":50.9,"y":40.3,"w":13.4,"h":17.9,"l":"face","c":0.91},{"x":25.1,"y":40.8,"w":10.9,"h":14.6,"l":"face","c":0.9},{"x":55.5,"y":62.0,"w":7.0,"h":9.4,"l":"face","c":0.89}],"codefather-01.jpg":[{"x":54.0,"y":40.0,"w":16.6,"h":36.2,"l":"person","c":0.93},{"x":35.4,"y":11.8,"w":6.2,"h":16.7,"l":"face","c":0.88}],"codefather-02.jpg":[{"x":99.8,"y":16.9,"w":9.2,"h":12.3,"l":"face","c":0.9},{"x":33.2,"y":37.6,"w":9.4,"h":10.1,"l":"person","c":0.9},{"x":14.6,"y":13.1,"w":8.4,"h":11.2,"l":"face","c":0.89},{"x":65.4,"y":16.1,"w":8.1,"h":10.8,"l":"face","c":0.89},{"x":80.9,"y":15.4,"w":7.9,"h":10.6,"l":"face","c":0.89}],"codefather-03.jpg":[{"x":2.0,"y":4.2,"w":46.9,"h":51.2,"l":"person","c":0.98},{"x":80.9,"y":10.4,"w":9.5,"h":12.7,"l":"face","c":0.9},{"x":19.2,"y":22.2,"w":9.4,"h":12.5,"l":"face","c":0.9},{"x":50.5,"y":55.8,"w":8.6,"h":11.4,"l":"face","c":0.89},{"x":1.8,"y":27.1,"w":8.4,"h":11.2,"l":"face","c":0.89}],"codefather-04.jpg":[],"codefather-05.jpg":[{"x":20.9,"y":60.4,"w":34.5,"h":37.8,"l":"person","c":0.98},{"x":16.9,"y":15.0,"w":15.9,"h":21.1,"l":"face","c":0.92},{"x":33.6,"y":70.9,"w":9.7,"h":13.0,"l":"face","c":0.9},{"x":75.9,"y":41.5,"w":8.7,"h":11.6,"l":"face","c":0.89},{"x":52.4,"y":71.7,"w":8.2,"h":11.0,"l":"face","c":0.89}],"codefather-06.jpg":[{"x":39.8,"y":33.3,"w":20.9,"h":22.8,"l":"person","c":0.94}],"codefather-07.jpg":[],"codefather-08.jpg":[],"codefather-09.jpg":[{"x":81.8,"y":30.9,"w":10.9,"h":11.8,"l":"person","c":0.9},{"x":27.5,"y":35.4,"w":5.1,"h":6.8,"l":"face","c":0.88}],"codefather-10.jpg":[{"x":47.3,"y":17.9,"w":15.1,"h":16.7,"l":"person","c":0.92},{"x":6.1,"y":5.0,"w":8.5,"h":11.3,"l":"face","c":0.89}]};
 ;/* ---- src/js/gallery.js ---- · -pranav shantagiri */
 /* Evolve.AI — File 003, the archive (EVO.gallery).
    A contact sheet of exhibits, filtered by class, with a detector drawing boxes on hover
@@ -1424,7 +1459,8 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   var EVENT_META = {
     "Mind Labs":  { code: "ARC-A", tone: "cyan",  kind: "Lab sessions", year: "2023" },
     "Code Mates": { code: "ARC-B", tone: "amber", kind: "Peer build",  year: "2024" },
-    "CodeFather": { code: "ARC-C", tone: "ice",   kind: "Hackathon",   year: "2024" }
+    "CodeFather": { code: "ARC-C", tone: "ice",   kind: "Hackathon",   year: "2024" },
+    "Wanted Level VI": { code: "ARC-F", tone: "amber", kind: "Competition", year: "2026" }
   };
   var grid, lb, lbEls, track, resetBtn, filters, arcIndex = 0, arcDrag = null, arcSuppressClick = false;
   var arcYear = "", yearRail = null;
@@ -4079,7 +4115,8 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   var EVENTS = [
     ["CodeFather", "Jun 2024", "completed", "—"],
     ["Chakravyuh 2024", "26–27 Nov 2024", "completed", "200+ participants"],
-    ["Intellect Ascent", "28 Mar 2025", "completed", "—"]
+    ["Intellect Ascent", "28 Mar 2025", "completed", "—"],
+    ["Wanted Level VI", "23 Nov 2026", "completed", "₹3,000 prize pool"]
   ];
   // Rosters by academic year. 2025-26 is the verified batch; 2026-27 is announced, names to come.
   var ROLES = [
@@ -4090,12 +4127,12 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
     ["Board Member", "Saqib Junaid"], ["Board Member", "Raveen"],
     ["Board Member", "Prajwal"]
   ];
-  var ROSTER_YEAR = "2025-26";   // the batch `members` shows by default
+  var ROSTER_YEAR = "2026-27";   // the batch `members` and `team` show by default: the current one
   var ROSTERS = {
     "2025-26": ROLES,
-    "2026-27": [["President", ""], ["Vice President", ""], ["Secretary", ""], ["Treasurer", ""],
-                ["Project Chair", ""], ["Marketing Chair", ""], ["Review Chair", ""],
-                ["Program Chair", ""], ["Vice Project Chair", ""], ["Vice Marketing Chair", ""], ["Vice Program Chair", ""]]
+    "2026-27": [["President", "Roshi Ranjan"], ["Vice President", "Prajval M"], ["Secretary", "Abhishek A Deshpande"], ["Treasurer", "Mohammed Saqib Junaid Khan"],
+                ["Project Chair", "Pranav Shantagiri"], ["Marketing Chair", "S A Harsha Vardhan"], ["Review Chair", "N Shashank"],
+                ["Program Chair", "PS Chakradhar"], ["Vice Project Chair", "Vaibhav R"], ["Vice Marketing Chair", "Sathvika D"], ["Vice Program Chair", "Darshan DK"]]
   };
   // "2026", "25-26", "2025/26" … all resolve to a known batch
   function rosterYear(y) {
@@ -5253,7 +5290,8 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
     archive: { d: "the archive, file 003", run: function () { offer("archive"); } },
     gallery: { hidden: true, d: "alias of archive", run: function () { offer("archive"); } },
     // `team` is the page, `members` is the roster: two commands, two different answers
-    team:    { d: "the network, file 004", run: function () { offer("team"); } },
+    team:    { d: "the current members, and the network (file 004)", run: function () { CMDS.members.run(""); print([""]); offer("team"); } },
+    teams:   { hidden: true, d: "", run: function () { CMDS.team.run(); } },
     arcade: { d: "five tiny games", run: function (arg) { arcadeOpen(arg); } },
     clear: { d: "wipe the screen", run: function () { queue.length = 0; body.innerHTML = ""; } },
     neofetch: { d: "print the banner again", run: function () { banner(); } },
@@ -5569,7 +5607,9 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
                  b: { src: "chakravyuh-design.jpg", w: 991, h: 1400, boxes: [["header",0.95,4,17,38,8],["title",0.99,2,25,95,9],["schedule",0.93,4,52,46,22],["date",0.99,4,76,56,4],["venue",0.96,4,81,40,4],["qr_code",1.0,78,82,16,15]] } } },
     { name: "Intellect Ascent", code: "ARC-E", when: "28 Mar 2025", t: 2025.24, kind: "Event", where: "AIWL Lab 2",
       posters: { a: { src: "intellect-site.jpg", w: 658, h: 822, boxes: [["logos",0.9,1,1,98,8],["title",0.99,20,12,60,18],["tagline",0.91,17,32,66,5],["brain",0.64,10,40,80,38],["date",0.99,30,80,40,5],["contact",0.87,0,87,45,12],["qr_code",1.0,80,78,18,20]] },
-                 b: { src: "intellect-design.jpg", w: 1000, h: 1333, boxes: [["header",0.94,3,13,40,4],["title",0.99,3,18,65,16],["tagline",0.92,3,34,60,4],["brain",0.71,3,38,85,42],["date",0.99,3,80,45,5],["venue",0.96,3,85,36,4],["qr_code",1.0,77,82,18,15]] } } }
+                 b: { src: "intellect-design.jpg", w: 1000, h: 1333, boxes: [["header",0.94,3,13,40,4],["title",0.99,3,18,65,16],["tagline",0.92,3,34,60,4],["brain",0.71,3,38,85,42],["date",0.99,3,80,45,5],["venue",0.96,3,85,36,4],["qr_code",1.0,77,82,18,15]] } } },
+    { name: "Wanted Level VI", code: "ARC-F", when: "23 Nov 2026", t: 2026.9, kind: "Competition", where: "Ideal Lab",
+      posters: { a: { src: "wantedlevel-design.jpg", w: 1000, h: 1413, boxes: [] } } }
   ];
   FILES.forEach(function (f) {
     f.set = G.items.filter(function (it) { return it.event === f.name; });
@@ -5578,8 +5618,15 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
     f.tags = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; }).slice(0, 4).map(function (t) { return [t, tags[t]]; });
   });
   FILES.reverse();   // the latest event is the first file
+  // Two lines: the roll holds the events that have photographs, newest first, and opens on the newest.
+  // Events with posters only sit on a second line under the roll; picking one swaps the roll to that line.
+  var LINES = { shot: FILES.filter(function (f) { return f.set.length; }), bare: FILES.filter(function (f) { return !f.set.length; }) };
+  if (!LINES.shot.length) LINES = { shot: FILES, bare: [] };
+  var line = "shot";
+  FILES = LINES.shot;
 
   var spine = stage.querySelector("[data-vx-spine]"), drum = stage.querySelector("[data-vx-drum]"), film = stage.querySelector("[data-vx-film]");
+  var altEl = document.querySelector("[data-vx-alt]"), subEl = document.querySelector("[data-vx-sub]");
   var countEl = document.querySelector("[data-vx-count]"), playBtn = document.querySelector("[data-vx-play]");
   var cur = 0, playing = !RED, hover = false, visible = true, dwell = 0, DWELL = 9, flipT = 0, FLIP = 4.2;
 
@@ -5591,23 +5638,24 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   function faces(f) {
     if (f.posters) {
       return '<div class="vx-face a"><img src="' + A("assets/gallery/posters/" + f.posters.a.src) + '" alt="' + esc(f.name) + ' poster, college site issue" loading="lazy">' + boxes(f.posters.a.boxes) + "</div>" +
-             '<div class="vx-face b"><img src="' + A("assets/gallery/posters/" + f.posters.b.src) + '" alt="' + esc(f.name) + ' poster, redesign issue" loading="lazy">' + boxes(f.posters.b.boxes) + "</div>";
+             (f.posters.b ? '<div class="vx-face b"><img src="' + A("assets/gallery/posters/" + f.posters.b.src) + '" alt="' + esc(f.name) + ' poster, redesign issue" loading="lazy">' + boxes(f.posters.b.boxes) + "</div>"
+                          : '<div class="vx-face b duo">' + (f.set[0] ? '<img src="' + A("assets/gallery/" + f.set[0].file) + '" alt="" loading="lazy">' : "") + "</div>");
     }
     var cover = f.set[0];
     return '<div class="vx-face a"><div class="vx-type"><span class="c">' + esc(f.code) + "</span><h5>" + esc(f.name) + "</h5><p>" + esc(f.when) + " · " + esc(f.where) + "<br>" + esc(f.kind) + " · Evolve.AI</p></div></div>" +
            '<div class="vx-face b duo">' + (cover ? '<img src="' + A("assets/gallery/" + cover.file) + '" alt="" loading="lazy">' : "") + "</div>";
   }
   function slab(f, i) {
-    var n = f.set.length, hasP = !!f.posters;
+    var n = f.set.length, hasP = !!f.posters, twoP = hasP && !!f.posters.b;
     return '<article class="vx-slab" data-i="' + i + '" aria-label="' + esc(f.name) + '">' +
       '<div class="vx-poster" data-poster><div class="vx-card">' + faces(f) + '</div><i class="vx-scan"></i>' +
-        '<div class="vx-issue" role="group" aria-label="Poster issue"><button type="button" class="on" data-iss="a">' + (hasP ? "A · site" : "A · card") + '</button><button type="button" data-iss="b">' + (hasP ? "B · redesign" : "B · cover") + "</button></div></div>" +
+        '<div class="vx-issue" role="group" aria-label="Poster issue"><button type="button" class="on" data-iss="a">' + (twoP ? "A · site" : hasP ? "A · poster" : "A · card") + '</button><button type="button" data-iss="b">' + (twoP ? "B · redesign" : "B · cover") + "</button></div></div>" +
       '<div class="vx-body">' +
         '<div class="vx-k"><b>' + esc(f.code) + "</b>" + esc(f.kind) + " · " + esc(String(Math.floor(f.t))) + "</div>" +
         '<h3 class="vx-name">' + esc(f.name) + "</h3>" +
         '<dl class="vx-dl"><div><dt>Date</dt><dd>' + esc(f.when) + "</dd></div><div><dt>Venue</dt><dd>" + esc(f.where) + "</dd></div>" +
           "<div><dt>Exposures</dt><dd" + (n ? "" : ' class="no"') + ">" + (n ? pad(n) : "none filed") + "</dd></div>" +
-          "<div><dt>Posters</dt><dd" + (hasP ? "" : ' class="no"') + ">" + (hasP ? "2 issues" : "not on file") + "</dd></div></dl>" +
+          "<div><dt>Posters</dt><dd" + (hasP ? "" : ' class="no"') + ">" + (twoP ? "2 issues" : hasP ? "1 issue" : "not on file") + "</dd></div></dl>" +
         (f.tags.length ? '<div class="vx-tags">' + f.tags.map(function (t) { return "<span><b>" + t[1] + "</b>" + esc(t[0]) + "</span>"; }).join("") + "</div>" : "") +
         '<div class="vx-act"><button type="button" data-grid' + (n ? "" : " disabled") + ">" + (n ? "All " + n + " in the grid ↓" : "No exposures yet") + "</button>" +
           (hasP ? '<button type="button" class="ghost" data-view>Poster, full size</button>' : "") + "</div>" +
@@ -5615,11 +5663,11 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   }
 
   /* ---------- spine ---------- */
-  var T0 = 2023.75, T1 = 2025.4;
+  var T0 = 2023.75, T1 = 2027.05;
   function yPct(t) { return 7 + (T1 - t) / (T1 - T0) * 86; }
   function buildSpine() {
     var h = "";
-    [2024, 2025].forEach(function (y) { h += '<li class="vx-yr" style="top:' + yPct(y) + '%">' + y + '</li><li class="vx-tk" style="top:' + yPct(y) + '%"></li>'; });
+    [2024, 2025, 2026].forEach(function (y) { h += '<li class="vx-yr" style="top:' + yPct(y) + '%">' + y + '</li><li class="vx-tk" style="top:' + yPct(y) + '%"></li>'; });
     h += '<li class="vx-yr" style="top:96%">2023</li>';
     for (var q = 2023.75; q < T1; q += 0.25) h += '<li class="vx-tk" style="top:' + yPct(q) + '%;width:5px;left:42px"></li>';
     // dated positions, nudged apart so two files a month apart never print on top of each other
@@ -5671,6 +5719,7 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
     if (countEl) countEl.textContent = pad(cur + 1) + " / " + pad(FILES.length);
     buildFilm();
     sheet();
+    renderAlt();
     dwell = 0; flipT = 0;
   }
   function go(i) { cur = (i + FILES.length) % FILES.length; layout(); }
@@ -5680,6 +5729,36 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
     var h = document.querySelector("[data-sheet-h]");
     if (h) h.innerHTML = "<b>" + esc(f.code) + "</b><strong>" + esc(f.name) + "</strong><span>" + esc(f.when) + " \u00b7 " + (f.set.length ? pad(f.set.length) + " exposures" : "no exposures filed") + "</span><em>contact sheet \u00b7 follows the file at the front of the roll \u00b7 filed by p. shantagiri</em>";
   }
+
+  /* ---------- the second line ---------- */
+  function yrs(list) { var a = list.map(function (f) { return Math.floor(f.t); }); var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + " → " + hi; }
+  function renderAlt() {
+    if (subEl) subEl.textContent = pad(FILES.length) + (line === "shot" ? " files with photographs · " : " files, posters only · ") + yrs(FILES) + " · ↑ ↓, drag, or pick a date on the spine";
+    if (!altEl) return;
+    if (!LINES.bare.length) { altEl.hidden = true; return; }
+    altEl.hidden = false;
+    if (line === "shot") {
+      altEl.innerHTML = '<div class="vx-alt-k">Posters only<small>' + pad(LINES.bare.length) + " files · no photographs filed</small></div>" +
+        LINES.bare.map(function (f, i) { return '<button type="button" data-alt="' + i + '"><b>' + esc(f.code) + "</b>" + esc(f.name) + " <span>" + esc(f.when) + "</span></button>"; }).join("");
+    } else {
+      altEl.innerHTML = '<div class="vx-alt-k">Posters only<small>on the roll now</small></div>' +
+        LINES.bare.map(function (f, i) { return '<button type="button" data-alt="' + i + '"' + (i === cur ? ' aria-current="true"' : "") + "><b>" + esc(f.code) + "</b>" + esc(f.name) + " <span>" + esc(f.when) + "</span></button>"; }).join("") +
+        '<button type="button" class="vx-alt-back" data-alt-back>← Back to the photographed events</button>';
+    }
+  }
+  function setLine(which, i) {
+    if (which !== line) {
+      line = which; FILES = LINES[which];
+      drum.innerHTML = FILES.map(slab).join("");
+      buildSpine();
+    }
+    cur = Math.max(0, Math.min(FILES.length - 1, i || 0));
+    layout();
+  }
+  if (altEl) altEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-alt]"); if (b) { setLine("bare", +b.dataset.alt); return; }
+    if (e.target.closest("[data-alt-back]")) setLine("shot", 0);
+  });
 
   /* ---------- poster issues ---------- */
   function setIssue(el, b) {
@@ -5697,10 +5776,10 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   var lastFocus = null;
   function openView() {
     var f = FILES[cur]; if (!f.posters) return;
-    var el = front(), iss = el && el.querySelector("[data-poster]").classList.contains("flip") ? "b" : "a", v = f.posters[iss];
+    var el = front(), iss = el && el.querySelector("[data-poster]").classList.contains("flip") ? "b" : "a", v = f.posters[iss] || f.posters.a; if (!f.posters.b) iss = "a";
     lastFocus = document.activeElement;
     view.innerHTML = '<button type="button" class="vx-view-x" aria-label="Close poster">×</button><figure style="--ar:' + v.w + "/" + v.h + '"><img src="' + A("assets/gallery/posters/" + v.src) + '" alt="' + esc(f.name) + ' poster">' + boxes(v.boxes) +
-      "<figcaption><b>" + esc(f.code) + "</b>" + esc(f.name) + " · issue " + (iss === "a" ? "A, college site" : "B, redesign") + "</figcaption></figure>";
+      "<figcaption><b>" + esc(f.code) + "</b>" + esc(f.name) + (!f.posters.b ? " · poster" : " · issue " + (iss === "a" ? "A, college site" : "B, redesign")) + "</figcaption></figure>";
     view.classList.add("open"); view.querySelector(".vx-view-x").focus();
   }
   function closeView() { view.classList.remove("open"); view.innerHTML = ""; if (lastFocus) lastFocus.focus({ preventScroll: true }); }
@@ -5757,9 +5836,14 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   drum.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   /* ---------- clock: auto-advance + poster issue swap ---------- */
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(stage);
-  var last = 0;
+  // the clock only ticks while the roll is on screen and the tab is showing; it restarts where it left off
+  var last = 0, clock = 0;
+  function wakeClock() { if (!clock && visible && !document.hidden) { last = 0; clock = requestAnimationFrame(loop); } }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; wakeClock(); }).observe(stage);
+  document.addEventListener("visibilitychange", wakeClock);
   function loop(now) {
+    clock = 0;
+    if (!visible || document.hidden) return;
     var dt = last ? Math.min(1, (now - last) / 1000) : 0; last = now;
     if (visible && !document.hidden && !view.classList.contains("open") && !document.querySelector(".ga-lb.is-open")) {
       var held = hover || stage.contains(document.activeElement);
@@ -5771,7 +5855,7 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
         if (dwell >= DWELL) go(cur + 1);
       }
     }
-    requestAnimationFrame(loop);
+    clock = requestAnimationFrame(loop);
   }
 
   drum.innerHTML = FILES.map(slab).join("");
@@ -5779,7 +5863,7 @@ window.GALLERY_DETECTIONS = {"mindlabs-01.jpg":[{"x":4.7,"y":10.6,"w":8.0,"h":21
   layout();
   setPlay(playing);
   requestAnimationFrame(function () { stage.classList.add("vx-ready"); });
-  requestAnimationFrame(loop);
+  wakeClock();
   var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(layout, 120); });
 })();
 </script>
